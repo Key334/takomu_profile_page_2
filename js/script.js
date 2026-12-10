@@ -34,7 +34,7 @@ const SITE_DATA = {
       url: "https://key334.github.io/browser_game_takomu/"
     },
     {
-      title: "たこむに餌やり３Ⅾ",
+      title: "TAKOMU３Ⅾ",
       url: "https://key334.github.io/3D_takomu_web_game/"
     }
   ],
