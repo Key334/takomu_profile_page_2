@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>たこむ - ゲームプロフィール</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: M PLUS Rounded 1c -->
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* 全体のフォントと斜めストライプ背景の設定 */
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #f4f1ea;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #f4f1ea,
+        #f4f1ea 14px,
+        #ebe6db 14px,
+        #ebe6db 28px
+      );
+      color: #4a453c;
+    }
+    /* カードの柔らかい影 */
+    .nintendo-card {
+      box-shadow: 0 10px 25px -5px rgba(74, 69, 60, 0.08), 0 8px 10px -6px rgba(74, 69, 60, 0.04);
+    }
+    /* コピー完了トースト通知のアニメーション */
+    .copy-toast {
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+  <main class="w-full max-w-2xl space-y-6">
+    
+    <!-- ヘッダーセクション -->
+    <header class="text-center space-y-2 mb-6">
+      <div class="inline-flex items-center gap-2 bg-[#7bc62d] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">
+        <span>🎮</span> GAME PROFILE
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#3d3830] tracking-tight">たこむの部屋</h1>
+      <p class="text-sm text-[#787165]">フレンド申請・キャンパーカードの登録、お気軽にどうぞ！</p>
+    </header>
+
+    <!-- メインコンテンツ（PCでは2カラム、スマホでは1カラム） -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- 1. Nintendo Switch カード -->
+      <section class="nintendo-card bg-white rounded-3xl p-6 border-4 border-[#e5e0d5] flex flex-col justify-between relative overflow-hidden">
+        <!-- 右上の赤いリボンラベル -->
+        <div class="absolute top-0 right-0 bg-[#e60012] text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl">
+          Nintendo Switch
+        </div>
+
+        <div>
+          <!-- プロフィールアイコンと名前 -->
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-16 h-16 rounded-2xl bg-[#c9e6e0] flex items-center justify-center text-3xl shadow-inner border-2 border-[#a8d5cc]">
+              🍄
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-[#3d3830]">たこむ</h2>
+              <p class="text-xs text-[#8a8275] mt-0.5">フレンドになりましょう！</p>
+            </div>
+          </div>
+
+          <!-- フレンドコード表示枠 -->
+          <div class="bg-[#fff9e6] border-2 border-[#f5c842] rounded-2xl p-3.5 text-center mb-5">
+            <p class="text-[11px] font-bold text-[#a37d14] mb-1">フレンドコード</p>
+            <p id="friend-code" class="text-lg font-extrabold text-[#3d3830] tracking-wider select-all">
+              SW-4668-3935-5871
+            </p>
+            <button 
+              onclick="copyCode()" 
+              class="mt-2.5 w-full bg-[#f5c842] hover:bg-[#e8b82e] active:scale-95 text-[#3d3830] font-bold text-xs py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm"
+            >
+              <span>📋</span> コードをコピーする
+            </button>
+          </div>
+
+          <!-- プレイ記録リスト -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold text-[#787165] flex items-center gap-1.5 px-1">
+              <span class="w-1 h-3.5 bg-[#7bc62d] rounded-full"></span> プレイ記録
+            </h3>
+            
+            <div class="bg-[#f7f5f0] rounded-xl p-3 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#d9f0c2] flex items-center justify-center text-lg shrink-0">🍃</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#3d3830] truncate">あつまれ どうぶつの森</p>
+                <p class="text-[11px] text-[#787165]">30時間以上プレイ</p>
+              </div>
+            </div>
+
+            <div class="bg-[#f7f5f0] rounded-xl p-3 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#d9e7f5] flex items-center justify-center text-lg shrink-0">✨</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#3d3830] truncate">パートレジャー ステラージャーニー</p>
+                <p class="text-[11px] text-[#787165]">3日前にはじめてプレイ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ポケ森（キャンパーカード）QRコードカード -->
+      <section class="nintendo-card bg-[#7bc62d] rounded-3xl p-6 text-white flex flex-col items-center justify-between relative overflow-hidden">
+        <!-- 上部の装飾アイコン -->
+        <div class="w-full flex justify-between items-center text-white/80 text-sm font-bold mb-2">
+          <span>🍃</span>
+          <span class="text-xs tracking-wider uppercase bg-white/20 px-3 py-0.5 rounded-full">Camper Card</span>
+          <span>🍎</span>
+        </div>
+
+        <!-- QRコード枠（実際の画像に差し替え可能） -->
+        <div class="w-full bg-white rounded-2xl p-4 shadow-md border-4 border-dashed border-[#a9e06e] flex flex-col items-center justify-center my-2">
+          <!-- 実際のサイトに公開するときは下のdivを <img src="20261220112957_2.jpg" alt="たこむのQRコード" class="w-full rounded-xl"> に差し替えてください -->
+          <div class="w-full aspect-square bg-[#f4f8ee] rounded-xl flex flex-col items-center justify-center p-4 text-center border border-[#dcecc9]">
+            <div class="text-4xl mb-2">📱</div>
+            <p class="text-xs font-bold text-[#5a9420]">ここにQRコード画像を配置</p>
+            <p class="text-[10px] text-[#7aa34d] mt-1 leading-relaxed">
+              HTMLの <code>&lt;img src="20261220112957_2.jpg"&gt;</code> に差し替えるだけで完成します
+            </p>
+          </div>
+        </div>
+
+        <!-- 下部の装飾アイコン -->
+        <div class="w-full flex justify-between text-white/80 text-sm mt-2 mb-3">
+          <span>🐱</span>
+          <span>🚌</span>
+        </div>
+
+        <!-- 名前ラベル -->
+        <div class="text-center bg-white/20 w-full py-2 rounded-xl backdrop-blur-sm">
+          <p class="text-sm font-extrabold tracking-wide">たこむ</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- コピー完了トースト通知 -->
+    <div id="toast" class="copy-toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#3d3830] text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-4 flex items-center gap-2 z-50">
+      <span>✅</span> フレンドコードをコピーしました！
+    </div>
+
+    <!-- フッター -->
+    <footer class="text-center pt-4 pb-2">
+      <p class="text-xs text-[#9c9486]">© たこむ</p>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * フレンドコードをクリップボードにコピーする関数
+     * iFrame制限下でも動作するよう document.execCommand('copy') を使用
+     */
+    function copyCode() {
+      const code = document.getElementById('friend-code').innerText.trim();
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        console.error('コピーに失敗しました:', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    let toastTimer;
+    /**
+     * コピー完了のトースト通知を画面下部に表示する関数
+     */
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
