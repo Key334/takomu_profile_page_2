@@ -146,12 +146,26 @@ body {
 /* =========================================
    リンク一覧
    ========================================= */
+/* リンク一覧 */
 .links-list {
+  max-height: calc(3 * 72px); /* 1件の高さ × 3 */
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.links-list li {
+  height: 72px;          /* 1件の高さを固定 */
+  box-sizing: border-box;
+}
+
+/* .links-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
+} */
 
 .link-item a {
   display: flex;
@@ -193,11 +207,22 @@ body {
 /* =========================================
    ブログ一覧
    ========================================= */
+/* ブログ一覧 */
 .blog-list {
+  max-height: calc(3 * 120px); /* 1件の高さ × 3 */
+  overflow-y: auto;
+}
+
+.blog-item {              /* script.jsで生成している各記事のclass名に合わせてください */
+  height: 120px;
+  box-sizing: border-box;
+}
+
+/* .blog-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
+} */
 
 .blog-card {
   background-color: var(--white);
