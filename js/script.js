@@ -36,6 +36,10 @@ const SITE_DATA = {
     {
       title: "Feeding the takomu ３Ⅾ",
       url: "https://key334.github.io/3D_takomu_web_game/"
+    },
+    {
+      title: "ゲームフレンドゆる募",
+      url: "friend-code.html"
     }
   ],
   blogs: [
