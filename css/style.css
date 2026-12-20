@@ -232,12 +232,12 @@ body::before {
    ========================================= */
 /* ブログ一覧 */
 .blog-list {
-  max-height: calc(3 * 120px); /* 1件の高さ × 3 */
+  max-height: calc(3 * 72px); /* 1件の高さ × 3 */
   overflow-y: auto;
 }
 
 .blog-item {              /* script.jsで生成している各記事のclass名に合わせてください */
-  height: 120px;
+  height: 72px;
   box-sizing: border-box;
 }
 
