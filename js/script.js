@@ -177,7 +177,8 @@ function setupModal() {
 
 document.querySelectorAll('.links-list, .blog-list').forEach(list => {
   const update = () => {
-    const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+    const atEnd = list.scrollHeight <= list.clientHeight ||
+              list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
     list.classList.toggle('at-end', atEnd);
   };
   list.addEventListener('scroll', update, { passive: true });
