@@ -169,9 +169,9 @@ body::before {
 /* =========================================
    リンク一覧
    ========================================= */
-/* リンク一覧 */
-.links-list {
-  max-height: calc(3 * 72px); /* 1件の高さ × 3 */
+
+/* .links-list {
+  max-height: calc(3 * 72px); [ 1件の高さ × 3 ]
   overflow-y: auto;
   list-style: none;
   padding: 0;
@@ -179,16 +179,70 @@ body::before {
 }
 
 .links-list li {
-  height: 72px;          /* 1件の高さを固定 */
+  height: 72px;          [ 1件の高さを固定 ]
   box-sizing: border-box;
+}  */
+
+/* リンク一覧・ブログ一覧 共通：スクロール可能エリア */
+.links-list,
+.blog-list {
+  max-height: calc(3.5 * 72px);   /* 3件 + 4件目を半分見せる */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;    /* リスト内スクロールがページに連鎖しない */
+  padding: 0 10px 0 0;             /* スクロールバーとの余白 */
+
+  /* Firefox */
+  scrollbar-width: auto;
+  scrollbar-color: var(--ink-black) var(--pink-light);
 }
 
-/* .links-list {
+.links-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-} */
+  margin: 0;
+}
+
+/* スクロールバーを常時表示（Chrome / Android / Safari） */
+.links-list::-webkit-scrollbar,
+.blog-list::-webkit-scrollbar {
+  width: 12px;
+}
+
+.links-list::-webkit-scrollbar-track,
+.blog-list::-webkit-scrollbar-track {
+  background: var(--pink-light);
+  border: 2px solid var(--ink-black);
+  border-radius: 999px;
+}
+
+.links-list::-webkit-scrollbar-thumb,
+.blog-list::-webkit-scrollbar-thumb {
+  background: var(--ink-black);
+  border-radius: 999px;
+  border: 2px solid var(--pink-light);
+}
+
+/* 下端のヒント表示 */
+.links-list::after,
+.blog-list::after {
+  content: "▼ スクロールできます";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  padding: 1.2rem 0 0.2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink-black);
+  background: linear-gradient(to bottom, rgba(255, 202, 227, 0), var(--pink-accent) 70%);
+  pointer-events: none;
+}
+
+/* 最後までスクロールしたらヒントを消す（下のJSと併用） */
+.links-list.at-end::after,
+.blog-list.at-end::after {
+  display: none;
+}
 
 .link-item a {
   display: flex;
@@ -231,20 +285,9 @@ body::before {
    ブログ一覧
    ========================================= */
 /* ブログ一覧 */
-.blog-list {
-  max-height: calc(3 * 72px); /* 1件の高さ × 3 */
-  overflow-y: auto;
-}
-
-.blog-item {              /* script.jsで生成している各記事のclass名に合わせてください */
-  height: 72px;
-  box-sizing: border-box;
-}
-
 /* .blog-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  max-height: calc(3 * 72px); [ 1件の高さ × 3 ]
+  overflow-y: auto;
 } */
 
 .blog-card {
