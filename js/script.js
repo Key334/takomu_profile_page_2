@@ -115,7 +115,7 @@ function renderBlogs() {
       <article class="blog-card" data-id="${blog.id}">
         <span class="blog-date">${blog.date}</span>
         <h2 class="blog-title">${blog.title}</h2>
-        <p class="blog-excerpt">${blog.excerpt}</p>
+        ${blog.excerpt ? `<p class="blog-excerpt">${blog.excerpt}</p>` : ""}
       </article>
     `
     )
