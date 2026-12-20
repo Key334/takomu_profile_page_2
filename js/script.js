@@ -174,3 +174,12 @@ function setupModal() {
     if (e.target === modal) closeModal();
   });
 }
+
+document.querySelectorAll('.links-list, .blog-list').forEach(list => {
+  const update = () => {
+    const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+    list.classList.toggle('at-end', atEnd);
+  };
+  list.addEventListener('scroll', update, { passive: true });
+  update();
+});
