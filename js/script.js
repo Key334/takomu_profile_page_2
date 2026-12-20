@@ -38,7 +38,7 @@ const SITE_DATA = {
       url: "https://key334.github.io/3D_takomu_web_game/"
     },
     {
-      title: "ゲームフレンドゆる募",
+      title: "フレコ置き場",
       url: "friend-code.html"
     }
   ],
