@@ -5,8 +5,7 @@
    ========================================= */
 :root {
    /* --bg-image: url("../images/黒い鳥の島20261113134203.jpg"); */
-   --background-color: #6A9935;
-  /*--bg-teal: #46939e;*/        /* 背景の青緑色 */
+   --bg-color: #6A9935;
    --bg-teal-dark: #367680;   /* ホバー・アクセント用 */
    --pink-light: #ffe5f1;     /* キャラクターの淡いピンク */
    --pink-accent: #ffcae3;    /* ピンクの強調色 */
@@ -34,7 +33,6 @@ body {
   justify-content: center;
   padding: 2rem 1rem;
   position: relative;
-  /* background-image 系は全部削除 */
 }
 
 body::before {
@@ -42,7 +40,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: var(--bg-image);
+  background-color: var(--bg-color);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -76,7 +74,7 @@ body::before {
   border-radius: 50%;
   border: var(--border-width) solid var(--ink-black);
   overflow: hidden;
-  background-color: var(--bg-image);
+  background-color: var(--bg-color);
 }
 
 .avatar {
@@ -295,7 +293,7 @@ body::before {
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 900;
-  background-color: var(--bg-image);
+  background-color: var(--bg-color);
   color: var(--ink-black);
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
