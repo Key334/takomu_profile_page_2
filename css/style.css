@@ -4,7 +4,8 @@
    カラーパレット（イラストから抽出）
    ========================================= */
 :root {
-   --bg-image: url("../images/黒い鳥の島20261113134203.jpg");
+   /* --bg-image: url("../images/黒い鳥の島20261113134203.jpg"); */
+   --bg-teal: #6A9935;
   /*--bg-teal: #46939e;*/        /* 背景の青緑色 */
    --bg-teal-dark: #367680;   /* ホバー・アクセント用 */
    --pink-light: #ffe5f1;     /* キャラクターの淡いピンク */
@@ -46,21 +47,6 @@ body::before {
   background-position: center;
   background-repeat: no-repeat;
 }
-
-/* body {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  background-image: var(--bg-image);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;   
-  color: var(--ink-black);
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
-} */
 
 .container {
   width: 100%;
